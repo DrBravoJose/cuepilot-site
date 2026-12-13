@@ -5,6 +5,8 @@ const minute = 60000;
 const initial = Number(new URLSearchParams(location.search).get('minutes'));
 const timer = get('timer');
 let duration = (Number.isInteger(initial) && initial >= 1 && initial <= 240 ? initial : 10) * minute;
+let yellow = 120000;
+let red = 30000;
 let held = duration;
 let end = null;
 let idle = true;
@@ -26,13 +28,13 @@ function render() {
   const ms = remaining();
   const clock = timeText(ms);
   const phase = idle ? 'Ready' : end === null ? 'Paused' :
-    ms <= 0 ? 'Overtime' : ms <= 30000 ? 'Final seconds' : ms <= 120000 ? 'Closing' : 'Running';
+    ms <= 0 ? 'Overtime' : ms <= red ? 'Final seconds' : ms <= yellow ? 'Closing' : 'Running';
   if (get('clock').textContent !== clock) get('clock').textContent = clock;
   if (get('phase').textContent !== phase) get('phase').textContent = phase;
   get('clock').classList.toggle('plus', clock.length === 6);
   get('clock').classList.toggle('long', clock.length > 6);
   get('clock').setAttribute('aria-label', ms < 0 ? 'Overtime' : 'Time remaining');
-  timer.dataset.tone = ms <= 30000 ? 'red' : ms <= 120000 ? 'amber' : 'normal';
+  timer.dataset.tone = ms <= red ? 'red' : ms <= yellow ? 'amber' : 'normal';
   get('progress').style.transform = 'scaleX(' + Math.max(0, Math.min(1, ms / duration)) + ')';
   get('more').disabled = ms >= 240 * minute;
   get('less').disabled = idle && duration <= minute;
@@ -102,11 +104,11 @@ function resetCopy() {
 get('copy').onclick = async () => {
   resetCopy();
   const url = new URL(location.pathname, location.origin);
-  url.searchParams.set('minutes', duration / minute);
-  url.hash = 'timer';
+  // Fragments keep the practice settings out of requests to the static host.
+  url.hash = 'timer?seconds=' + duration / 1000 + '&yellow=' + yellow / 1000 + '&red=' + red / 1000;
   try {
     await navigator.clipboard.writeText(url.href);
-    get('copy').textContent = (duration / minute) + ' min link copied';
+    get('copy').textContent = timeText(duration) + ' link copied';
     clearCopy = setTimeout(resetCopy, 3000);
   } catch {
     get('manual').value = url.href;
@@ -115,5 +117,20 @@ get('copy').onclick = async () => {
   }
 };
 
-render();
+function loadRehearsal() {
+  if (!idle || !location.hash.startsWith('#timer?')) return;
+  const match = /^#timer\?seconds=(\d{1,5})&yellow=(\d{1,4})&red=(\d{1,3})$/.exec(location.hash);
+  const [seconds, warn, stop] = match ? match.slice(1).map(Number) : [];
+  const valid = seconds > 0 && seconds <= 14400 && warn <= 3600 && stop <= 900 && stop <= warn;
+  duration = held = valid ? seconds * 1000 : 10 * minute;
+  yellow = valid ? warn * 1000 : 120000;
+  red = valid ? stop * 1000 : 30000;
+  resetCopy();
+  render();
+  timer.scrollIntoView({ block: 'center' });
+}
+
 timer.hidden = false;
+render();
+loadRehearsal();
+window.addEventListener('hashchange', loadRehearsal);
