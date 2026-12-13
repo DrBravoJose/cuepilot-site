@@ -3,33 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="CuePilot is a remote stage timer for iPhone and iPad.">
-  <title>CuePilot — Remote Stage Timer</title>
+  <title>Remote Stage Timer for iPhone &amp; iPad | CuePilot</title>
+  <meta name="description" content="Try a free speaker countdown in your browser. Use CuePilot on iPhone or iPad to adjust time and send stage cues to four nearby displays over local Wi-Fi.">
+  <link rel="canonical" href="https://drbravojose.github.io/cuepilot-site/">
+  <meta name="apple-itunes-app" content="app-id=6791026250">
+  <meta name="theme-color" content="#090b0d">
+  <meta property="og:title" content="CuePilot · Remote Stage Timer">
+  <meta property="og:description" content="Rehearse with the free speaker timer. Control a live countdown on up to four iPhones or iPads with CuePilot Pro.">
+  <meta property="og:image" content="https://drbravojose.github.io/cuepilot-site/icon.png">
   <link rel="icon" href="/cuepilot-site/icon.png">
   <link rel="stylesheet" href="/cuepilot-site/styles.css">
+  <script src="/cuepilot-site/timer.js" defer></script>
 </head>
 <body>
   <main>
-    <nav>
-      <a class="brand" href="/cuepilot-site/"><img src="/cuepilot-site/icon.png" alt="">CuePilot</a>
-      <span><a href="/cuepilot-site/privacy/">Privacy</a><a href="/cuepilot-site/support/">Support</a></span>
+    <nav aria-label="Main">
+      <a class="brand" href="/cuepilot-site/"><img src="/cuepilot-site/icon.png" alt="" width="42" height="42">CuePilot</a>
+      <span><a href="#setup">Setup</a><a href="/cuepilot-site/support/">Support</a></span>
     </nav>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">REMOTE STAGE TIMER FOR IPHONE &amp; IPAD</p>
-        <h1>Keep every speaker on time.</h1>
-        <p class="lede">Control a precise countdown from across the room, sync up to four nearby displays, and send clear presenter cues—without accounts or cloud timer sessions.</p>
-        <div class="badges"><span>One-time Pro purchase</span><span>No subscription</span><span>No internet required</span></div>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="pitch">
+        <p class="eyebrow">Remote stage timer</p>
+        <h1 id="title">Keep every speaker on time.</h1>
+        <p class="lede">Put an iPad on the lectern. From your iPhone, give the speaker another minute or flash a silent “Wrap up” cue.</p>
+        <a class="download" href="https://apps.apple.com/app/id6791026250">Get CuePilot on the App Store <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <p class="terms">Time one screen for free. Pay once to control up to four displays with Pro.</p>
       </div>
-      <img class="hero-icon" src="/cuepilot-site/icon.png" alt="CuePilot app icon">
+
+      <section class="timer" id="timer" aria-label="Free speaker timer" hidden>
+        <div class="stage">
+          <div class="row">
+            <h2>Speaker timer</h2>
+            <button id="expand" aria-label="Expand timer" title="Expand timer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+            </button>
+          </div>
+          <div class="digits" role="timer" aria-label="Time remaining" id="clock">10:00</div>
+          <div class="rail"><div id="progress"></div></div>
+          <div class="readout">
+            <span id="phase" role="status">Ready</span>
+            <strong id="cue" role="status"></strong>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="row">
+            <button id="less" aria-label="Subtract one minute">−1 min</button>
+            <button id="toggle">Start</button>
+            <button id="more" aria-label="Add one minute">+1 min</button>
+          </div>
+          <div class="row">
+            <button id="reset">Reset</button>
+            <button id="wrap">Show “Wrap up”</button>
+          </div>
+        </div>
+        <div class="timer-note">
+          <span>Free in this browser · One screen</span>
+          <button id="copy" title="Copy a link to this starting duration">Copy timer link</button>
+          <input id="manual" aria-label="Timer link to copy" readonly hidden>
+        </div>
+      </section>
+      <noscript>Enable JavaScript for the free browser timer. You can also download CuePilot directly from the App Store.</noscript>
     </section>
-    <section class="feature-grid">
-      <article><h2>Remote control</h2><p>Start, pause, reset, adjust time, and send large stage cues from one controller.</p></article>
-      <article><h2>Up to four displays</h2><p>Turn nearby iPhones and iPads into clean, full-screen presenter displays.</p></article>
-      <article><h2>Connection recovery</h2><p>Displays keep counting from their latest state and synchronize again after reconnecting.</p></article>
-      <article><h2>Private by design</h2><p>No account, advertising, or cross-app tracking. Timer sessions stay on nearby devices.</p></article>
+
+    <section id="setup" aria-labelledby="setup-title">
+      <div>
+        <p class="eyebrow">On iPhone and iPad</p>
+        <h2 id="setup-title">One controller.<br>Up to four displays.</h2>
+        <p class="lede">Pro costs $14.99 once in the US. Only the controller needs it. Each display joins for free. Local prices appear in the app.</p>
+        <a class="scan" href="https://apps.apple.com/app/id6791026250">
+          <img src="/cuepilot-site/install.png" width="104" height="104" alt="QR code for CuePilot on the App Store">
+          <span>Get CuePilot on the App Store ↗<br><small>iOS or iPadOS 17 and later</small></span>
+        </a>
+      </div>
+      <ol>
+        <li><h3>Before you arrive</h3><p>Install CuePilot on both devices and unlock Pro on the controller while online. Once set up, the timer works without internet access.</p></li>
+        <li><h3>At the control desk</h3><p>Turn on Wi-Fi and allow Local Network access on each device. Choose <b>Control a Timer</b>, then <b>Go Remote</b>. Keep CuePilot open in the foreground.</p></li>
+        <li><h3>At the lectern</h3><p>Tap <b>Join as Display</b> and select the matching controller. Send a test cue before the talk. If guest Wi-Fi blocks device discovery, try a shared local network. <a href="/cuepilot-site/support/">Connection help</a></p></li>
+      </ol>
     </section>
-    <footer>© 2026 CuePilot · <a href="/cuepilot-site/privacy/">Privacy Policy</a> · <a href="/cuepilot-site/support/">Support</a></footer>
+
+    <footer>© 2026 CuePilot <a href="/cuepilot-site/privacy/">Privacy Policy</a><a href="/cuepilot-site/support/">Support</a><a href="https://apps.apple.com/app/id6791026250">App Store ↗</a></footer>
   </main>
 </body>
 </html>
